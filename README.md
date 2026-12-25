@@ -18,6 +18,10 @@ npm test
 npm run build
 ```
 
+## Déploiement Azure App Service
+
+Le workflow construit l'application puis la déploie sur App Service. Sur un App Service Linux avec Node.js 22.18+ ou 24 LTS, laisser la commande de démarrage vide pour utiliser `npm start`, ou la définir explicitement sur `npm start`. Cette commande sert le dossier `dist` et utilise le port fourni par Azure. Après avoir poussé les changements sur `main`, vérifier la nouvelle exécution GitHub Actions et ouvrir l'URL de l'application.
+
 ## Utilisation
 
 - **Caisse** : chercher des produits, préparer un panier sur place ou à emporter et enregistrer un paiement déjà reçu (carte ou espèces).
