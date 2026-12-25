@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "start": "serve -s dist",
+    "start": "node node_modules/serve/build/main.js -s dist",
     "preview": "vite preview",
     "test": "node --test tests/*.test.ts"
   },

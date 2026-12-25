@@ -44,6 +44,20 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: node-app
+
+      - name: Verify deployed package starts
+        run: |
+          PORT=3187 timeout 20s npm start > "$RUNNER_TEMP/server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..15}; do
+            if curl --fail --silent http://127.0.0.1:3187/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/server.log"
+          exit 1
       
       - name: 'Deploy to Azure Web App'
         id: deploy-to-webapp
